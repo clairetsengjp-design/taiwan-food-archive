@@ -1966,6 +1966,10 @@ window.FP=id=>(window.FIELD_PH||{})[String(id)]||[];</script>
  .stx-hint.pc-hint{font-size:13px!important}
 }
 </style>
+<style id="v80">
+/* 延ばしたマップでは下のボタンを画面下に固定 */
+@media (max-width:700px){ .nnp.ext .nn-tools{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:45;transition:bottom .3s} body:not(.tb-hide) .nnp.ext .nn-tools{bottom:calc(58px + env(safe-area-inset-bottom,0px))} .nnp.ext .nn-panel{position:fixed;bottom:calc(64px + env(safe-area-inset-bottom,0px));max-height:55svh;z-index:46} }
+</style>
 </head>
 <body>
 <div id="intro"><div class="tfa-wrap">
@@ -3296,7 +3300,11 @@ function hsUpdate(force){
     const ctx=cv.getContext("2d");
     function size(){ dpr=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr;
       const rr=root.getBoundingClientRect(), tr=top.getBoundingClientRect(); topPad=tr.bottom-rr.top+18; { const tl=root.querySelector(".nn-tools"); botPad=(tl?tl.offsetHeight:40)+(W<700?34:24); } dishR=W<700?15:16;
-      nodes.forEach(n=>{ if(n.kind==="dish") n.r=dishR; }); layout(); }
+      nodes.forEach(n=>{ if(n.kind==="dish") n.r=dishR; }); layout();
+      /* v8.0 スマホの「行事の流れ」「作り方×食材」は、料理が全部入るまで下へ延ばす */
+      if(W<700&&mode!=="net"){ let mx=0; nodes.forEach(n=>{ if(vis(n)&&n.ty!=null) mx=Math.max(mx,n.ty+(n.r||12)); }); const need=Math.ceil(mx+botPad+18);
+        if(need>H+2&&!size._ext){ size._ext=1; root.style.height=need+"px"; root.classList.add("ext"); size(); size._ext=0; return; } }
+      else if(root.classList.contains("ext")&&!size._ext){ root.style.height=""; root.classList.remove("ext"); size._ext=1; size(); size._ext=0; return; } }
     const anchors={fest:-Math.PI/2,mt:0,icats:Math.PI/2,cats:Math.PI};
     const cx=()=>W<900?W/2:W*.56, cy=()=>topPad*.35+H*.5;
     function layout(){
@@ -3460,7 +3468,7 @@ function hsUpdate(force){
       if(e.target.closest('[data-nnact="connect"]')){ e.preventDefault(); startConnect(); } });
     root.querySelectorAll(".nn-tg").forEach(b=>b.addEventListener("click",()=>{const t=b.dataset.nntype; on[t]=on[t]?0:1; b.classList.toggle("on",!!on[t]); if(sel&&sel.kind==="tag"&&!vis(sel)) {sel=null;} path=null; render(); alpha=1;}));
     root.querySelectorAll("[data-nnmode]").forEach(b=>b.addEventListener("click",()=>{ mode=b.dataset.nnmode; root.querySelectorAll("[data-nnmode]").forEach(x=>x.classList.toggle("on",x===b)); legend.classList.toggle("off",mode!=="net");
-      path=null; if(sel&&!vis(sel)) sel=null; layout(); alpha=1; render(); }));
+      path=null; if(sel&&!vis(sel)) sel=null; size(); alpha=1; render(); }));
     root.querySelector('[data-nnact="random"]').addEventListener("click",()=>{ endConnect(); path=null; const ds=nodes.filter(n=>n.kind==="dish"); select(ds[Math.random()*ds.length|0]); });
     root.querySelector('[data-nnact="connect"]').addEventListener("click",()=>{ connect?(endConnect(),render()):startConnect(); });
     const si=document.getElementById("nnSearch");
