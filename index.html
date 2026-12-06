@@ -1870,6 +1870,55 @@ window.FP=id=>(window.FIELD_PH||{})[String(id)]||[];</script>
 .fp-grid figcaption{padding:10px 12px 12px;font-size:13px;line-height:1.6;color:var(--ink)}
 </style>
 <script id="v77early">function ttlSplit(t){ const i=t.indexOf("（"); if(i>0&&t.endsWith("）")) return esc(t.slice(0,i))+`<span class="h1s">${esc(t.slice(i))}</span>`; return esc(t); }</script>
+<meta name="color-scheme" content="light">
+<script id="v78theme">document.documentElement.setAttribute("data-theme","light");</script>
+<style id="v78">
+/* v7.8 常にライト表示（OSのダークモードでも配色が崩れないように） */
+:root{color-scheme:light}
+@media (max-width:860px){
+ :root{--hdrh:54px}
+ /* ヘッダー：1行に */
+ #hdr .wrap.nav{flex-wrap:nowrap;align-items:center;gap:8px;padding-top:7px;padding-bottom:7px;min-height:54px}
+ #hdr .logo{gap:7px;min-width:0;margin-right:auto}
+ #hdr .logo .mark{width:30px;height:30px;font-size:16px;flex:none}
+ #hdr .logo>span:last-child{min-width:0;overflow:hidden}
+ #hdr .logo b{font-size:clamp(12.5px,3.6vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+ #hdr .lang{flex:none}
+ #hdr .lang button{padding:5px 8px;font-size:11.5px}
+ #hdr .m-about{order:3;margin-left:0;padding:5px;border-radius:50%;flex:none}
+ #hdr .m-about span{display:none}
+ #hdr .m-about svg{width:18px;height:18px}
+ /* 下のメニュー：薄く、下にスクロールすると隠れる */
+ .tabbar{padding:3px 4px calc(3px + env(safe-area-inset-bottom,0px));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+ .tabbar a{padding:2px 0;font-size:10px;gap:1px}
+ .tabbar a svg{width:20px;height:20px}
+ body.tb-hide .tabbar{transform:translateY(105%)}
+ .hs-pin{height:calc(100svh - var(--hdrh) - 8px)!important}
+ /* ホーム：場面の料理リストは横スクロールにして次の段落と重ならないように */
+ .hs-dishes{display:flex!important;overflow-x:auto;gap:8px;padding-bottom:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
+ .hs-dishes a{flex:none;scroll-snap-align:start;max-width:60vw}
+ .hs-pane>p{margin:6px 0 10px;font-size:13.5px}
+ .hs-pane h2{font-size:clamp(28px,8vw,40px)}
+}
+@media (max-width:600px){
+ /* 体験：上のバー */
+ .stx-top{gap:6px;padding:10px 10px}
+ .stx-ff{font-size:0;padding:6px 9px;line-height:1}
+ .stx-ff::after{content:"⏩";font-size:15px}
+ .stx-ff img,.stx-ff svg,.stx-ff i{display:none}
+ .stx-me{width:32px;height:32px}
+ .stx-tl{gap:2px}
+ .stx-tl span{width:20px;height:20px;font-size:10px}
+ /* 体験：操作ヒントは場面タイトルの下に */
+ .stx-hint{top:112px!important;white-space:normal;max-width:92vw;text-align:center;font-size:14px}
+ .stx-hint.pc-hint{font-size:14px!important;padding:8px 14px 8px 8px!important}
+ .pc-hint .pc-env{width:28px;height:28px;font-size:15px;flex:none}
+ /* 集めたカード：文字が細かく折れないように */
+ .st-cards.c{gap:8px}
+ .st-cards.c .st-mini{padding:10px 6px}
+ .st-cards.c .st-mini b{font-size:11.5px;line-height:1.35}
+}
+</style>
 </head>
 <body>
 <div id="intro"><div class="tfa-wrap">
@@ -4714,6 +4763,13 @@ document.addEventListener("click",ev=>{const t=ev.target;
    (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>{b.textContent="已複製 ✓";setTimeout(()=>b.textContent="複製確認結果",1800)},()=>{window.prompt("請複製以下文字",txt)});}
 });
 document.addEventListener("input",ev=>{if(!ev.target.matches("[data-vc]"))return;const k=ev.target.closest("[data-vk]").dataset.vk,d=DEC();d[k]=d[k]||{};d[k].c=ev.target.value;if(!d[k].a&&!d[k].c)delete d[k];SAVE(d);});
+})();
+</script>
+<script id="v78js">
+(function(){ let y0=scrollY;
+  addEventListener("scroll",()=>{ const y=scrollY, d=y-y0; if(Math.abs(d)<6) return;
+    document.body.classList.toggle("tb-hide", d>0 && y>120); y0=y; },{passive:true});
+  addEventListener("hashchange",()=>document.body.classList.remove("tb-hide"));
 })();
 </script>
 </body>
