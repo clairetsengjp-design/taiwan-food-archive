@@ -1919,6 +1919,53 @@ window.FP=id=>(window.FIELD_PH||{})[String(id)]||[];</script>
  .st-cards.c .st-mini b{font-size:11.5px;line-height:1.35}
 }
 </style>
+<style id="v79">
+/* 体験：人物選択は画面に収まらないときスクロール */
+.stx-who-pick{justify-content:safe center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:860px){
+ /* ホーム：円卓を大きく、説明は残りの高さの中央に */
+ .hs-pin{grid-template-rows:minmax(0,1fr) 214px!important}
+ .hs-table{height:100%!important;justify-content:center}
+ .bz{width:min(100%,calc(100svh - var(--hdrh) - 262px))!important}
+ /* マップ：画面に収め、下のボタンを1行に */
+ .nnp{height:calc(100svh - var(--hdrh) - 52px - env(safe-area-inset-bottom,0px));min-height:480px}
+ .nn-top{top:12px}
+ .hs-skip{bottom:auto!important;top:8px;right:auto!important;left:0;font-size:12px;padding:6px 12px}
+ .nn-top h1{font-size:20px;margin:2px 0 6px}
+ .nn-top .eyebrow{font-size:11px}
+ .nn-modes{margin-bottom:6px}
+ .nn-tools{flex-wrap:nowrap;gap:6px;left:10px;right:10px;bottom:10px}
+ .nn-search{flex:1 1 80px;min-width:0;padding:0 10px}
+ .nn-search input{font-size:13px;padding:8px 0}
+ .nn-act{flex:none;font-size:11.5px;padding:8px 10px;white-space:nowrap}
+ .nn-panel{bottom:58px}
+}
+@media (max-width:600px){
+ .stx-who-pick{padding:70px 14px 24px;gap:6px}
+ .stx-who-pick h2{font-size:24px}
+ .stx-who-pick p{font-size:13px}
+ .stx-pvs{gap:10px}
+ .stx-pv{width:min(40vw,170px)!important;aspect-ratio:.82}
+ /* 絵はがき：スマホでは縦型のはがきに */
+ .pc{margin-top:96px;gap:10px}
+ .stx-hint.pc-hint{position:static!important;translate:none!important;top:auto!important;max-width:88vw;justify-content:center}
+ .pc-card{width:min(82vw,330px);aspect-ratio:.72}
+ .pc-f{padding:10px}
+ .pc-f .ph{inset:10px 10px 46px}
+ .pc-f .cap{left:16px;right:16px;bottom:12px;text-align:center;background:none;color:#7A1F22;padding:0;font-size:13.5px}
+ .pc-f .pc-ai{left:16px;right:auto;top:16px}
+ .pc-b{grid-template-columns:1fr!important;grid-template-rows:auto 1fr auto;padding:14px 16px!important;gap:8px!important;
+  background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(201,184,154,.35) 27px 28px),#FBF6EA}
+ .pc-b .rt{display:flex!important;flex-direction:row;align-items:flex-start;justify-content:space-between;order:-1;border-bottom:1.5px dashed #C9B89A;padding-bottom:8px}
+ .pc-b .rt .line{display:none}
+ .pc-b .rt .to{order:-1;margin:auto 0 0;border:0;font-size:13px}
+ .pc-b .stamp{width:52px;height:62px;font-size:26px}
+ .pc-b .post{position:absolute;right:58px;top:30px;margin:0;width:54px;height:54px;font-size:8.5px}
+ .pc-b .msg{border:0!important;padding:0!important;font-size:12.5px;line-height:1.85}
+ .pc-tap{right:-4px;top:-12px;bottom:auto;font-size:12.5px;padding:7px 12px}
+ .stx-hint.pc-hint{font-size:13px!important}
+}
+</style>
 </head>
 <body>
 <div id="intro"><div class="tfa-wrap">
@@ -3248,7 +3295,7 @@ function hsUpdate(force){
     let W=0,H=0,dpr=1,topPad=120,botPad=70,leftPad=20,rightPad=20,dishR=16;
     const ctx=cv.getContext("2d");
     function size(){ dpr=Math.min(2,devicePixelRatio||1); W=cv.clientWidth; H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr;
-      const rr=root.getBoundingClientRect(), tr=top.getBoundingClientRect(); topPad=tr.bottom-rr.top+18; botPad=64; dishR=W<700?12:16;
+      const rr=root.getBoundingClientRect(), tr=top.getBoundingClientRect(); topPad=tr.bottom-rr.top+18; { const tl=root.querySelector(".nn-tools"); botPad=(tl?tl.offsetHeight:40)+(W<700?34:24); } dishR=W<700?15:16;
       nodes.forEach(n=>{ if(n.kind==="dish") n.r=dishR; }); layout(); }
     const anchors={fest:-Math.PI/2,mt:0,icats:Math.PI/2,cats:Math.PI};
     const cx=()=>W<900?W/2:W*.56, cy=()=>topPad*.35+H*.5;
